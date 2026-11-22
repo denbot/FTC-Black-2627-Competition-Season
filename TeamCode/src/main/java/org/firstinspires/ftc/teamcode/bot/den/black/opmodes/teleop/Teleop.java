@@ -49,7 +49,6 @@ public class Teleop extends OpMode {
                 intake.spinIntakeForward();
             }
         } else if(gamepad2.triangle){
-            shooter.spinFeederReverse();
             shooter.spinShooterReverse();
         }else {
             shooter.stopFeeder();

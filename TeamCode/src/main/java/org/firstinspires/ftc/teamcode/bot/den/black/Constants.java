@@ -11,7 +11,7 @@ public class Constants {
         public static final double trackWidthMM = 402;
         public static final double driveSpeed = 1.0;
         public static final double turnSpeed = 1.0;
-        public static final double holdTime = 0.25;
+        public static final double holdTime = 0.5;
     }
 
     public static class Intake {
@@ -21,7 +21,7 @@ public class Constants {
 
     public static class Shooter {
         public static final double hiveSpeed = 1310;
-        public static final double shootTime = 6.0;
+        public static final double shootTime = 10.0;
     }
 
     public static class Robot {
