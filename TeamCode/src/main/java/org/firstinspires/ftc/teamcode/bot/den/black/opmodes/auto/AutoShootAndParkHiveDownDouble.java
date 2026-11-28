@@ -22,7 +22,7 @@ public class AutoShootAndParkHiveDownDouble extends OpMode {
             AutoStates.DRIVE_TWO_FEET,
             AutoStates.RESET,
             AutoStates.HOLD,
-            AutoStates.ROTATE_CW_30,
+            AutoStates.ROTATE_CW_45,
             AutoStates.RESET,
             AutoStates.INTAKE_DOWN,
             AutoStates.HOLD,
@@ -36,7 +36,7 @@ public class AutoShootAndParkHiveDownDouble extends OpMode {
             AutoStates.DRIVE_TWO_FEET,
             AutoStates.RESET,
             AutoStates.HOLD,
-            AutoStates.ROTATE_CCW_30,
+            AutoStates.ROTATE_CCW_45,
             AutoStates.RESET,
             AutoStates.INTAKE_UP,
             AutoStates.HOLD,
@@ -49,7 +49,7 @@ public class AutoShootAndParkHiveDownDouble extends OpMode {
             AutoStates.ROTATE_CCW_105,
             AutoStates.RESET,
             AutoStates.HOLD,
-            AutoStates.DRIVE_THREE_FEET,
+            AutoStates.DRIVE_NEGATIVE_THREE_FEET,
             AutoStates.END
     };
     //This variable will step through the array above so we complete the steps in order

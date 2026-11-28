@@ -22,16 +22,16 @@ public class AutoShootAndParkHiveUpOuter extends OpMode {
             AutoStates.DRIVE_ONE_FOOT,
             AutoStates.RESET,
             AutoStates.HOLD,
-            AutoStates.ROTATE_CCW_45,
+            AutoStates.ROTATE_CCW_60,
             AutoStates.RESET,
             AutoStates.HOLD,
-            AutoStates.DRIVE_TWO_FEET,
+            AutoStates.DRIVE_FOUR_FEET,
             AutoStates.RESET,
             AutoStates.HOLD,
-            AutoStates.ROTATE_CW_45,
+            AutoStates.ROTATE_CW_60,
             AutoStates.RESET,
             AutoStates.HOLD,
-            AutoStates.DRIVE_SIX_FEET,
+            AutoStates.DRIVE_FOUR_FEET,
             AutoStates.END
     };
     //This variable will step through the array above so we complete the steps in order
