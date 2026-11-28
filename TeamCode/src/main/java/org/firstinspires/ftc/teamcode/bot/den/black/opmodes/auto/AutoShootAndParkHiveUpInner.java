@@ -2,26 +2,42 @@ package org.firstinspires.ftc.teamcode.bot.den.black.opmodes.auto;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.teamcode.bot.den.black.AutoActions;
 import org.firstinspires.ftc.teamcode.bot.den.black.AutoStates;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Drive;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Intake;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Shooter;
 
-@Autonomous(name = "Auto1", group="Denbot", preselectTeleOp = "Teleop")
-public class Auto1 extends OpMode {
+@Autonomous(name = "HiveUpInner", group="Denbot", preselectTeleOp = "Teleop")
+public class AutoShootAndParkHiveUpInner extends OpMode {
     //The ordered sequence of actions - This is what the robot will try to do
     private final AutoStates[] autoRoutine = {
+            AutoStates.RESET,
+            AutoStates.WAIT,
+            AutoStates.INTAKE_UP,
+            AutoStates.RESET,
+            AutoStates.SHOOT,
+            AutoStates.RESET,
+            AutoStates.DRIVE_SEVEN_FEET,
+            AutoStates.RESET,
+            AutoStates.HOLD,
+            AutoStates.ROTATE_CCW_90,
+            AutoStates.RESET,
+            AutoStates.HOLD,
+            AutoStates.DRIVE_FIVE_FEET,
+            AutoStates.RESET,
+            AutoStates.HOLD,
+            AutoStates.END
     };
     //This variable will step through the array above so we complete the steps in order
     private int step = 0;
     //Adjustable wait time in case our teammate needs us to delay the start of our auto
     private double waitTime = 0.0;
-    private final ElapsedTime waitTimer = new ElapsedTime();
     private final Intake intake = new Intake(telemetry);
     private final Shooter shooter = new Shooter(telemetry);
     private final Drive drive = new Drive(telemetry);
+    private final AutoActions autoAction = new AutoActions();
 
     @Override
     public void init() {
@@ -34,8 +50,6 @@ public class Auto1 extends OpMode {
     @Override
     public void init_loop() {
         telemetry.addData("Wait Time", waitTime);
-        waitTimer.reset();
-
         /*Press up on the d-pad to increase the wait time,
          *press down to decrease as long as the wait time is not negative.
         */
@@ -49,11 +63,6 @@ public class Auto1 extends OpMode {
     @Override
     public void loop() {
         telemetry.addData("State", autoRoutine[step]);
-        /*Use a switch statement to perform the same function as a nested if statement without the complicated logic.
-         * In this case, the statement checks the value of the auto routine array at the step indicated
-         * by the counter and runs the applicable instructions based on the state
-         */
-        switch(autoRoutine[step]){
-        }
+        step = autoAction.getAction(drive,intake,shooter,autoRoutine[step],waitTime,step);
     }
 }
