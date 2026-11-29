@@ -7,6 +7,7 @@ import org.firstinspires.ftc.teamcode.bot.den.black.AutoActions;
 import org.firstinspires.ftc.teamcode.bot.den.black.AutoStates;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Drive;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Intake;
+import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.LED;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Shooter;
 
 @Autonomous(name = "HiveUpInner", group="Denbot", preselectTeleOp = "Teleop")
@@ -22,7 +23,7 @@ public class AutoShootAndParkHiveUpInner extends OpMode {
             AutoStates.DRIVE_SEVEN_FEET,
             AutoStates.RESET,
             AutoStates.HOLD,
-            AutoStates.ROTATE_CCW_90,
+            AutoStates.ROTATE_CCW_105,
             AutoStates.RESET,
             AutoStates.HOLD,
             AutoStates.DRIVE_FIVE_FEET,
@@ -37,6 +38,7 @@ public class AutoShootAndParkHiveUpInner extends OpMode {
     private final Intake intake = new Intake(telemetry);
     private final Shooter shooter = new Shooter(telemetry);
     private final Drive drive = new Drive(telemetry);
+    private final LED leds = new LED(telemetry);
     private final AutoActions autoAction = new AutoActions();
 
     @Override
@@ -45,6 +47,7 @@ public class AutoShootAndParkHiveUpInner extends OpMode {
         intake.init(hardwareMap);
         shooter.init(hardwareMap);
         drive.init(hardwareMap);
+        leds.init(hardwareMap);
     }
 
     @Override
@@ -63,6 +66,7 @@ public class AutoShootAndParkHiveUpInner extends OpMode {
     @Override
     public void loop() {
         telemetry.addData("State", autoRoutine[step]);
+        leds.setResting();
         step = autoAction.getAction(drive,intake,shooter,autoRoutine[step],waitTime,step);
     }
 }

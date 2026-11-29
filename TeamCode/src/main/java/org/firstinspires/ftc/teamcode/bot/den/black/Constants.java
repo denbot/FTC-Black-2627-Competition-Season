@@ -33,6 +33,7 @@ public class Constants {
             public static final String leftIntakeServo = "left_intake";
             public static final String intake = "intake";
             public static final String shooter = "shooter";
+            public static final String LEDs = "LEDs";
         }
     }
 }
