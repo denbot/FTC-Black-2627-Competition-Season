@@ -29,6 +29,7 @@ public class AutoShootAndParkHiveDown extends OpMode {
             AutoStates.DRIVE_FIVE_FEET,
             AutoStates.RESET,
             AutoStates.HOLD,
+            AutoStates.DRIVE_NEGATIVE_SIX_INCHES,
             AutoStates.END
     };
     //This variable will step through the array above so we complete the steps in order

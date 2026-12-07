@@ -15,6 +15,7 @@ public class AutoShootAndLeave extends OpMode {
     //The ordered sequence of actions - This is what the robot will try to do
     private final AutoStates[] autoRoutine = {
             AutoStates.RESET,
+            AutoStates.INTAKE_UP,
             AutoStates.WAIT,
             AutoStates.RESET,
             AutoStates.SHOOT,

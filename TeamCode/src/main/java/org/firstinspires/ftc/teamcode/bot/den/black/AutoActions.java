@@ -58,6 +58,12 @@ public class AutoActions {
                     shooter.stopShooter();
                 }
                 break;
+            case DRIVE_SIX_INCHES:
+                //Drive forward 6 inches, then move on
+                if(drive.autoDrive(6)){
+                    step++;
+                }
+                break;
             case DRIVE_ONE_FOOT:
                 //Drive forward 12 inches, then move on
                 if(drive.autoDrive(12)){
@@ -115,6 +121,12 @@ public class AutoActions {
             case DRIVE_TEN_FEET:
                 //Drive forward 120 inches, then move on
                 if(drive.autoDrive(120)){
+                    step++;
+                }
+                break;
+            case DRIVE_NEGATIVE_SIX_INCHES:
+                //Drive backwards 12 inches, then move on
+                if(drive.autoDrive(-6)){
                     step++;
                 }
                 break;

@@ -16,7 +16,7 @@ public class Constants {
 
     public static class Intake {
         public static final double rampUpPosition = 0.0;
-        public static final double rampDownPosition = 0.75;
+        public static final double rampDownPosition = 1.00;
     }
 
     public static class Shooter {
