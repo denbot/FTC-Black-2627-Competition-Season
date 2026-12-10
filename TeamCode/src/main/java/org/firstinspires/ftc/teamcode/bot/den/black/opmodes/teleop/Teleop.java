@@ -85,7 +85,7 @@ public class Teleop extends OpMode {
         telemetry.addData("Pattern", ledPattern);
 
 
-        drive.drive(gamepad1.left_stick_y, gamepad1.right_stick_x, gamepad1.right_trigger_pressed);
+        drive.drive(gamepad1.left_stick_y, gamepad1.right_stick_x);
 
         intake.showTelemetry();
         shooter.showTelemetry();

@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Drive;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Intake;
+import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.LED;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Shooter;
 
 public class AutoActions {
@@ -12,6 +13,7 @@ public class AutoActions {
             Drive drive,
             Intake intake,
             Shooter shooter,
+            LED leds,
             AutoStates state,
             double waitTime,
             int step
@@ -25,25 +27,28 @@ public class AutoActions {
             case RESET:
                 //Reset the wait timer and drive encoders, then move on
                 drive.resetEncoders();
+                leds.raceBackAndForthOrange();
                 waitTimer.reset();
                 step++;
                 break;
             case WAIT:
                 //Wait the specified amount of time in our waitTime variable, then move on
+                leds.setResting();
                 if(waitTimer.seconds() > waitTime){
                     step++;
                 }
                 break;
             case HOLD:
-                //Wait a small time to stop moving, then move on
+                //Wait a small time to stop moving, then move
                 if(waitTimer.seconds() > Constants.Drive.holdTime){
-                    drive.drive(0,0, false);
+                    drive.drive(0,0);
                     step++;
                 }
                 break;
             case SHOOT:
                 //Perform the shooting sequence for the specified amount of time, then move on
                 shooter.spinShooterHive(Constants.Shooter.hiveSpeed);
+                leds.setFire();
                 if(shooter.shooterState == Shooter.ShooterState.AT_SPEED){
                     intake.spinIntakeForward();
                     shooter.spinFeederForward();
@@ -344,6 +349,8 @@ public class AutoActions {
                 //Put the intake up, then move on
                 intake.setFlowerRampDown();
                 intake.spinIntakeForward();
+                shooter.spinShooterReverse();
+                leds.scanner();
                 step++;
                 break;
             case END:
@@ -351,7 +358,8 @@ public class AutoActions {
                 intake.stopIntake();
                 shooter.stopShooter();
                 shooter.stopFeeder();
-                drive.drive(0,0, false);
+                leds.setResting();
+                drive.drive(0,0);
                 break;
         }
 

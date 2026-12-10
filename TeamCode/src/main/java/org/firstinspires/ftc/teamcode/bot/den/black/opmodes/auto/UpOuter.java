@@ -10,20 +10,29 @@ import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Intake;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.LED;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Shooter;
 
-@Autonomous(name = "ShootAndLeave", group="Denbot", preselectTeleOp = "Teleop")
-public class AutoShootAndLeave extends OpMode {
+@Autonomous(name = "UpOuter", group="Denbot", preselectTeleOp = "Teleop")
+public class UpOuter extends OpMode {
     //The ordered sequence of actions - This is what the robot will try to do
     private final AutoStates[] autoRoutine = {
             AutoStates.RESET,
-            AutoStates.INTAKE_UP,
             AutoStates.WAIT,
+            AutoStates.INTAKE_UP,
             AutoStates.RESET,
             AutoStates.SHOOT,
+            AutoStates.RESET,
             AutoStates.DRIVE_ONE_FOOT,
             AutoStates.RESET,
             AutoStates.HOLD,
-            AutoStates.ROTATE_CCW_180,
+            AutoStates.ROTATE_CCW_60,
+            AutoStates.RESET,
             AutoStates.HOLD,
+            AutoStates.DRIVE_FOUR_FEET,
+            AutoStates.RESET,
+            AutoStates.HOLD,
+            AutoStates.ROTATE_CW_45,
+            AutoStates.RESET,
+            AutoStates.HOLD,
+            AutoStates.DRIVE_FOUR_FEET,
             AutoStates.END
     };
     //This variable will step through the array above so we complete the steps in order
@@ -38,7 +47,7 @@ public class AutoShootAndLeave extends OpMode {
 
     @Override
     public void init() {
-        telemetry.addData("Status", "Auto Shoot And Leave Initialized");
+        telemetry.addData("Status", "Auto 1 Initialized");
         intake.init(hardwareMap);
         shooter.init(hardwareMap);
         drive.init(hardwareMap);
@@ -61,7 +70,6 @@ public class AutoShootAndLeave extends OpMode {
     @Override
     public void loop() {
         telemetry.addData("State", autoRoutine[step]);
-        leds.setResting();
-        step = autoAction.getAction(drive,intake,shooter,autoRoutine[step],waitTime,step);
+        step = autoAction.getAction(drive,intake,shooter,leds,autoRoutine[step],waitTime,step);
     }
 }

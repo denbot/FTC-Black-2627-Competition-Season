@@ -10,8 +10,8 @@ import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Intake;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.LED;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Shooter;
 
-@Autonomous(name = "HiveUpOuter", group="Denbot", preselectTeleOp = "Teleop")
-public class AutoShootAndParkHiveUpOuter extends OpMode {
+@Autonomous(name = "UpInner", group="Denbot", preselectTeleOp = "Teleop")
+public class UpInner extends OpMode {
     //The ordered sequence of actions - This is what the robot will try to do
     private final AutoStates[] autoRoutine = {
             AutoStates.RESET,
@@ -20,19 +20,16 @@ public class AutoShootAndParkHiveUpOuter extends OpMode {
             AutoStates.RESET,
             AutoStates.SHOOT,
             AutoStates.RESET,
-            AutoStates.DRIVE_ONE_FOOT,
+            AutoStates.DRIVE_EIGHT_FEET,
             AutoStates.RESET,
             AutoStates.HOLD,
-            AutoStates.ROTATE_CCW_60,
+            AutoStates.ROTATE_CCW_105,
             AutoStates.RESET,
             AutoStates.HOLD,
-            AutoStates.DRIVE_FOUR_FEET,
+            AutoStates.DRIVE_FIVE_FEET,
             AutoStates.RESET,
             AutoStates.HOLD,
-            AutoStates.ROTATE_CW_45,
-            AutoStates.RESET,
-            AutoStates.HOLD,
-            AutoStates.DRIVE_FOUR_FEET,
+            AutoStates.DRIVE_NEGATIVE_SIX_INCHES,
             AutoStates.END
     };
     //This variable will step through the array above so we complete the steps in order
@@ -70,7 +67,6 @@ public class AutoShootAndParkHiveUpOuter extends OpMode {
     @Override
     public void loop() {
         telemetry.addData("State", autoRoutine[step]);
-        leds.setResting();
-        step = autoAction.getAction(drive,intake,shooter,autoRoutine[step],waitTime,step);
+        step = autoAction.getAction(drive,intake,shooter,leds,autoRoutine[step],waitTime,step);
     }
 }
