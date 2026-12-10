@@ -7,10 +7,11 @@ import org.firstinspires.ftc.teamcode.bot.den.black.AutoActions;
 import org.firstinspires.ftc.teamcode.bot.den.black.AutoStates;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Drive;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Intake;
+import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.LED;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Shooter;
 
-@Autonomous(name = "HiveDownSprite", group="Denbot", preselectTeleOp = "Teleop")
-public class AutoShootAndParkHiveDown extends OpMode {
+@Autonomous(name = "UpInner", group="Denbot", preselectTeleOp = "Teleop")
+public class UpInner extends OpMode {
     //The ordered sequence of actions - This is what the robot will try to do
     private final AutoStates[] autoRoutine = {
             AutoStates.RESET,
@@ -19,15 +20,16 @@ public class AutoShootAndParkHiveDown extends OpMode {
             AutoStates.RESET,
             AutoStates.SHOOT,
             AutoStates.RESET,
-            AutoStates.DRIVE_ONE_FOOT,
+            AutoStates.DRIVE_EIGHT_FEET,
             AutoStates.RESET,
             AutoStates.HOLD,
-            AutoStates.ROTATE_CW_105,
+            AutoStates.ROTATE_CCW_105,
             AutoStates.RESET,
             AutoStates.HOLD,
             AutoStates.DRIVE_FIVE_FEET,
             AutoStates.RESET,
             AutoStates.HOLD,
+            AutoStates.DRIVE_NEGATIVE_SIX_INCHES,
             AutoStates.END
     };
     //This variable will step through the array above so we complete the steps in order
@@ -37,8 +39,8 @@ public class AutoShootAndParkHiveDown extends OpMode {
     private final Intake intake = new Intake(telemetry);
     private final Shooter shooter = new Shooter(telemetry);
     private final Drive drive = new Drive(telemetry);
+    private final LED leds = new LED(telemetry);
     private final AutoActions autoAction = new AutoActions();
-
 
     @Override
     public void init() {
@@ -46,6 +48,7 @@ public class AutoShootAndParkHiveDown extends OpMode {
         intake.init(hardwareMap);
         shooter.init(hardwareMap);
         drive.init(hardwareMap);
+        leds.init(hardwareMap);
     }
 
     @Override
@@ -53,7 +56,7 @@ public class AutoShootAndParkHiveDown extends OpMode {
         telemetry.addData("Wait Time", waitTime);
         /*Press up on the d-pad to increase the wait time,
          *press down to decrease as long as the wait time is not negative.
-         */
+        */
         if(gamepad1.dpadUpWasReleased()){
             waitTime += 0.5;
         } else if(gamepad1.dpadDownWasReleased() && waitTime>0.0){
@@ -64,6 +67,6 @@ public class AutoShootAndParkHiveDown extends OpMode {
     @Override
     public void loop() {
         telemetry.addData("State", autoRoutine[step]);
-        step = autoAction.getAction(drive,intake,shooter,autoRoutine[step],waitTime,step);
+        step = autoAction.getAction(drive,intake,shooter,leds,autoRoutine[step],waitTime,step);
     }
 }

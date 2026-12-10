@@ -16,7 +16,7 @@ public class Constants {
 
     public static class Intake {
         public static final double rampUpPosition = 0.0;
-        public static final double rampDownPosition = 0.75;
+        public static final double rampDownPosition = 1.00;
     }
 
     public static class Shooter {
@@ -33,6 +33,7 @@ public class Constants {
             public static final String leftIntakeServo = "left_intake";
             public static final String intake = "intake";
             public static final String shooter = "shooter";
+            public static final String LEDs = "LEDs";
         }
     }
 }

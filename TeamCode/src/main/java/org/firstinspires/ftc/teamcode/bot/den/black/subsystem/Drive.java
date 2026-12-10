@@ -35,14 +35,9 @@ public class Drive implements BaseSubsystem {
         telemetry.addData("Right Motor Position: ", rightDrive.getCurrentPosition());
     }
 
-    public void drive(double forward, double rotate, boolean buttonPressed) {
-        if(buttonPressed){
-            leftDrive.setPower(forward-rotate);
-            rightDrive.setPower(forward+rotate);
-        } else {
-            leftDrive.setPower(0.8*forward-0.8*rotate);
-            rightDrive.setPower(0.8*forward+0.8*rotate);
-        }
+    public void drive(double forward, double rotate) {
+        leftDrive.setPower(forward-rotate);
+        rightDrive.setPower(forward+rotate);
     }
 
     public boolean autoDrive(double distance) {

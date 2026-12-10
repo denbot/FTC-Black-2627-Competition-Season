@@ -42,11 +42,11 @@ public class Intake implements BaseSubsystem {
     }
 
     public void spinIntakeForward(){
-        setIntakePower(1);
+        setIntakePower(-1);
     }
 
     public void spinIntakeBackwards(){
-        setIntakePower(-1);
+        setIntakePower(1);
     }
 
     public void stopIntake(){

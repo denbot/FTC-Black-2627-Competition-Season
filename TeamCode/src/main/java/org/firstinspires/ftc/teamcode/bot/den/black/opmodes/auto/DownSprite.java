@@ -7,10 +7,11 @@ import org.firstinspires.ftc.teamcode.bot.den.black.AutoActions;
 import org.firstinspires.ftc.teamcode.bot.den.black.AutoStates;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Drive;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Intake;
+import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.LED;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Shooter;
 
-@Autonomous(name = "HiveDownDouble", group="Denbot", preselectTeleOp = "Teleop")
-public class AutoShootAndParkHiveDownDouble extends OpMode {
+@Autonomous(name = "DownSprite", group="Denbot", preselectTeleOp = "Teleop")
+public class DownSprite extends OpMode {
     //The ordered sequence of actions - This is what the robot will try to do
     private final AutoStates[] autoRoutine = {
             AutoStates.RESET,
@@ -19,37 +20,16 @@ public class AutoShootAndParkHiveDownDouble extends OpMode {
             AutoStates.RESET,
             AutoStates.SHOOT,
             AutoStates.RESET,
-            AutoStates.DRIVE_TWO_FEET,
+            AutoStates.DRIVE_ONE_FOOT,
             AutoStates.RESET,
             AutoStates.HOLD,
-            AutoStates.ROTATE_CW_45,
-            AutoStates.RESET,
-            AutoStates.INTAKE_DOWN,
-            AutoStates.HOLD,
-            AutoStates.DRIVE_NEGATIVE_ONE_FOOT,
+            AutoStates.ROTATE_CW_90,
             AutoStates.RESET,
             AutoStates.HOLD,
+            AutoStates.DRIVE_FIVE_FEET,
             AutoStates.RESET,
             AutoStates.HOLD,
-            AutoStates.RESET,
-            AutoStates.HOLD,
-            AutoStates.DRIVE_TWO_FEET,
-            AutoStates.RESET,
-            AutoStates.HOLD,
-            AutoStates.ROTATE_CCW_45,
-            AutoStates.RESET,
-            AutoStates.INTAKE_UP,
-            AutoStates.HOLD,
-            AutoStates.DRIVE_NEGATIVE_TWO_FEET,
-            AutoStates.RESET,
-            AutoStates.HOLD,
-            AutoStates.RESET,
-            AutoStates.SHOOT,
-            AutoStates.RESET,
-            AutoStates.ROTATE_CCW_105,
-            AutoStates.RESET,
-            AutoStates.HOLD,
-            AutoStates.DRIVE_NEGATIVE_THREE_FEET,
+            AutoStates.DRIVE_NEGATIVE_SIX_INCHES,
             AutoStates.END
     };
     //This variable will step through the array above so we complete the steps in order
@@ -59,6 +39,7 @@ public class AutoShootAndParkHiveDownDouble extends OpMode {
     private final Intake intake = new Intake(telemetry);
     private final Shooter shooter = new Shooter(telemetry);
     private final Drive drive = new Drive(telemetry);
+    private final LED leds = new LED(telemetry);
     private final AutoActions autoAction = new AutoActions();
 
 
@@ -68,6 +49,7 @@ public class AutoShootAndParkHiveDownDouble extends OpMode {
         intake.init(hardwareMap);
         shooter.init(hardwareMap);
         drive.init(hardwareMap);
+        leds.init(hardwareMap);
     }
 
     @Override
@@ -86,6 +68,6 @@ public class AutoShootAndParkHiveDownDouble extends OpMode {
     @Override
     public void loop() {
         telemetry.addData("State", autoRoutine[step]);
-        step = autoAction.getAction(drive,intake,shooter,autoRoutine[step],waitTime,step);
+        step = autoAction.getAction(drive,intake,shooter,leds,autoRoutine[step],waitTime,step);
     }
 }
