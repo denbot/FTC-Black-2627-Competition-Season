@@ -350,7 +350,7 @@ public class AutoActions {
                 intake.setFlowerRampDown();
                 intake.spinIntakeForward();
                 shooter.spinShooterReverse();
-                leds.scanner();
+                leds.scannerGreen();
                 step++;
                 break;
             case END:
