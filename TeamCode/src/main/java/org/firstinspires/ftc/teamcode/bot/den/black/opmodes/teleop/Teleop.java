@@ -65,13 +65,13 @@ public class Teleop extends OpMode {
         }
 
         if(gamepad2.left_bumper){
-            leds.spin();
+            leds.spinOrange();
         } else if(gamepad2.circle){
             leds.setFire();
         } else if(gamepad2.cross){
-            leds.scanner();
+            leds.scannerGreen();
         } else if(gamepad2.triangle){
-            leds.policelights();
+            leds.policeLights();
         } else{
             leds.setResting();
         }
