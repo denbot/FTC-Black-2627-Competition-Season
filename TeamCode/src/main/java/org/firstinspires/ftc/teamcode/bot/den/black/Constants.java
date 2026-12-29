@@ -12,6 +12,7 @@ public class Constants {
         public static final double driveSpeed = 1.0;
         public static final double turnSpeed = 0.8;
         public static final double holdTime = 0.25;
+        public static final double turnKP = 1.0;
     }
 
     public static class Intake {

@@ -9,9 +9,18 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.bot.den.black.Constants;
 
 public class Drive implements BaseSubsystem {
+    public enum DriveState {
+        MANUAL_DRIVING,
+        AUTO_DRIVING,
+        AUTO_ROTATING,
+        RESETTING,
+        AIMING,
+        AIMED
+    }
     private final Telemetry telemetry;
     private DcMotor leftDrive = null;
     private DcMotor rightDrive = null;
+    public DriveState driveState = DriveState.MANUAL_DRIVING;
 
     public Drive(Telemetry telemetry){
         this.telemetry=telemetry;
@@ -33,11 +42,23 @@ public class Drive implements BaseSubsystem {
         telemetry.addData("Right Motor Power: ", rightDrive.getPower());
         telemetry.addData("Left Motor Position: ", leftDrive.getCurrentPosition());
         telemetry.addData("Right Motor Position: ", rightDrive.getCurrentPosition());
+        telemetry.addData("Drive State: ", driveState);
     }
 
     public void drive(double forward, double rotate) {
+        driveState = DriveState.MANUAL_DRIVING;
         leftDrive.setPower(forward-rotate);
         rightDrive.setPower(forward+rotate);
+    }
+
+    public void visionAim(double angleToTarget, double currentHeading){
+        double offset = angleToTarget - currentHeading;
+        driveState =
+                Math.abs(offset) > 0.05 ?
+                        DriveState.AIMING :
+                        DriveState.AIMED;
+        leftDrive.setPower(-Constants.Drive.turnKP * offset);
+        rightDrive.setPower(Constants.Drive.turnKP * offset);
     }
 
     public boolean autoDrive(double distance) {
@@ -48,7 +69,7 @@ public class Drive implements BaseSubsystem {
          * constants file, we will convert to millimeters here.
          */
         double targetPosition = (DistanceUnit.INCH.toMm(distance) * Constants.Drive.ticksPerMM);
-
+        driveState = DriveState.AUTO_DRIVING;
         leftDrive.setTargetPosition((int) targetPosition);
         rightDrive.setTargetPosition((int) targetPosition);
 
@@ -81,6 +102,7 @@ public class Drive implements BaseSubsystem {
          * We need to set the left motor to the inverse of the target so that we rotate instead
          * of driving straight.
          */
+        driveState = DriveState.AUTO_ROTATING;
         leftDrive.setTargetPosition((int) targetMm);
         rightDrive.setTargetPosition((int) -targetMm);
 
@@ -97,6 +119,7 @@ public class Drive implements BaseSubsystem {
     }
 
     public void resetEncoders(){
+        driveState = DriveState.RESETTING;
         leftDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         rightDrive.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
     }

@@ -9,6 +9,7 @@ import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Drive;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Intake;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.LED;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Shooter;
+import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Vision;
 
 @Autonomous(name = "DownSprite", group="Denbot", preselectTeleOp = "Teleop")
 public class DownSprite extends OpMode {
@@ -40,6 +41,7 @@ public class DownSprite extends OpMode {
     private final Shooter shooter = new Shooter(telemetry);
     private final Drive drive = new Drive(telemetry);
     private final LED leds = new LED(telemetry);
+    private final Vision vision = new Vision(telemetry);
     private final AutoActions autoAction = new AutoActions();
 
 
@@ -50,6 +52,7 @@ public class DownSprite extends OpMode {
         shooter.init(hardwareMap);
         drive.init(hardwareMap);
         leds.init(hardwareMap);
+        vision.init(hardwareMap);
     }
 
     @Override
@@ -68,6 +71,6 @@ public class DownSprite extends OpMode {
     @Override
     public void loop() {
         telemetry.addData("State", autoRoutine[step]);
-        step = autoAction.getAction(drive,intake,shooter,leds,autoRoutine[step],waitTime,step);
+        step = autoAction.getAction(drive,intake,shooter,leds,vision, autoRoutine[step],waitTime,step);
     }
 }

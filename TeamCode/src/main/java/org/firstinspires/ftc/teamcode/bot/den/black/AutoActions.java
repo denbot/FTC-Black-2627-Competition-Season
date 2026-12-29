@@ -2,10 +2,12 @@ package org.firstinspires.ftc.teamcode.bot.den.black;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Drive;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Intake;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.LED;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Shooter;
+import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Vision;
 
 public class AutoActions {
     private final ElapsedTime waitTimer = new ElapsedTime();
@@ -14,6 +16,7 @@ public class AutoActions {
             Intake intake,
             Shooter shooter,
             LED leds,
+            Vision vision,
             AutoStates state,
             double waitTime,
             int step
@@ -61,6 +64,28 @@ public class AutoActions {
                     intake.stopIntake();
                     shooter.stopFeeder();
                     shooter.stopShooter();
+                }
+                break;
+            case VISION_SHOOT:
+                //Perform the shooting sequence for the specified amount of time, then move on
+                shooter.spinShooterHive(Constants.Shooter.hiveSpeed);
+                leds.setFire();
+                drive.visionAim(vision.getAngleToTarget(), vision.getRobotPose().getHeading(AngleUnit.RADIANS));
+                if(drive.driveState == Drive.DriveState.AIMED || waitTimer.seconds() > 1){
+                    if(shooter.shooterState == Shooter.ShooterState.AT_SPEED){
+                        intake.spinIntakeForward();
+                        shooter.spinFeederForward();
+                    } else{
+                        intake.stopIntake();
+                        shooter.stopFeeder();
+                    }
+                }
+                if(waitTimer.seconds() > Constants.Shooter.shootTime) {
+                    step++;
+                    intake.stopIntake();
+                    shooter.stopFeeder();
+                    shooter.stopShooter();
+                    drive.drive(0,0);
                 }
                 break;
             case DRIVE_SIX_INCHES:

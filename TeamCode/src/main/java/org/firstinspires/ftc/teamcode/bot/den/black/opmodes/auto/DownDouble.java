@@ -9,6 +9,7 @@ import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Drive;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Intake;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.LED;
 import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Shooter;
+import org.firstinspires.ftc.teamcode.bot.den.black.subsystem.Vision;
 
 @Autonomous(name = "DownDouble", group="Denbot", preselectTeleOp = "Teleop")
 public class DownDouble extends OpMode {
@@ -44,23 +45,16 @@ public class DownDouble extends OpMode {
             AutoStates.HOLD,
             AutoStates.RESET,
             AutoStates.HOLD,
-            AutoStates.DRIVE_TWO_FEET,
+            AutoStates.DRIVE_SIX_INCHES,
             AutoStates.RESET,
             AutoStates.HOLD,
-            AutoStates.ROTATE_CCW_45,
+            AutoStates.VISION_SHOOT,
             AutoStates.RESET,
             AutoStates.INTAKE_UP,
-            AutoStates.HOLD,
-            AutoStates.DRIVE_NEGATIVE_TWO_FEET,
-            AutoStates.RESET,
-            AutoStates.HOLD,
-            AutoStates.RESET,
-            AutoStates.SHOOT,
-            AutoStates.RESET,
             AutoStates.ROTATE_CCW_90,
             AutoStates.RESET,
             AutoStates.HOLD,
-            AutoStates.DRIVE_NEGATIVE_THREE_FEET,
+            AutoStates.DRIVE_NEGATIVE_FOUR_FEET,
             AutoStates.RESET,
             AutoStates.HOLD,
             AutoStates.DRIVE_SIX_INCHES,
@@ -74,6 +68,7 @@ public class DownDouble extends OpMode {
     private final Shooter shooter = new Shooter(telemetry);
     private final Drive drive = new Drive(telemetry);
     private final LED leds = new LED(telemetry);
+    private final Vision vision = new Vision(telemetry);
     private final AutoActions autoAction = new AutoActions();
 
 
@@ -84,6 +79,7 @@ public class DownDouble extends OpMode {
         shooter.init(hardwareMap);
         drive.init(hardwareMap);
         leds.init(hardwareMap);
+        vision.init(hardwareMap);
     }
 
     @Override
@@ -102,6 +98,6 @@ public class DownDouble extends OpMode {
     @Override
     public void loop() {
         telemetry.addData("State", autoRoutine[step]);
-        step = autoAction.getAction(drive,intake,shooter, leds, autoRoutine[step],waitTime,step);
+        step = autoAction.getAction(drive,intake,shooter, leds, vision, autoRoutine[step],waitTime,step);
     }
 }

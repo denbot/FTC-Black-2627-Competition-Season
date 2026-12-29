@@ -60,6 +60,10 @@ public class Shooter implements BaseSubsystem {
                         ShooterState. AT_SPEED;
     }
 
+    public void spinShooterVision(double distance){
+        spinShooterHive(distance*36);
+    }
+
     public void spinShooterReverse(){
         shooter.setPower(-0.5);
         shooterState = ShooterState.REVERSING;

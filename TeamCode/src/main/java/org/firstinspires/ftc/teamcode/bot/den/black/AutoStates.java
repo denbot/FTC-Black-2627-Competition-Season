@@ -5,6 +5,7 @@ public enum AutoStates {
     WAIT,
     HOLD,
     SHOOT,
+    VISION_SHOOT,
     DRIVE_SIX_INCHES,
     DRIVE_ONE_FOOT,
     DRIVE_TWO_FEET,
