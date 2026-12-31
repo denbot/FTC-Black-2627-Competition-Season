@@ -114,8 +114,9 @@ public class Drive implements BaseSubsystem {
 
         //Same rule as linear driving, return true when we are within our tolerance, otherwise return false.
         return Math.abs(targetMm - leftDrive.getCurrentPosition()) <
-                (Constants.Drive.ticksPerMM) && Math.abs(-targetMm - rightDrive.getCurrentPosition()) <
-                (2*Constants.Drive.ticksPerMM);
+                (3*Constants.Drive.ticksPerMM) &&
+                Math.abs(-targetMm - rightDrive.getCurrentPosition()) <
+                (3*Constants.Drive.ticksPerMM);
     }
 
     public void resetEncoders(){

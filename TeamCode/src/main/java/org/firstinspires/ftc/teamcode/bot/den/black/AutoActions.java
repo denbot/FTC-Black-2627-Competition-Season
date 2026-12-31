@@ -68,9 +68,15 @@ public class AutoActions {
                 break;
             case VISION_SHOOT:
                 //Perform the shooting sequence for the specified amount of time, then move on
-                shooter.spinShooterHive(Constants.Shooter.hiveSpeed);
                 leds.setFire();
-                drive.visionAim(vision.getAngleToTarget(), vision.getRobotPose().getHeading(AngleUnit.RADIANS));
+                if(vision.isTargetAvailable()){
+                    shooter.spinShooterVision(vision.getDistanceToTarget());
+                    drive.visionAim(
+                            vision.getAngleToTarget(),
+                            vision.getRobotPose().getHeading(AngleUnit.RADIANS));
+                } else{
+                    shooter.spinShooterHive(Constants.Shooter.hiveSpeed);
+                }
                 if(drive.driveState == Drive.DriveState.AIMED || waitTimer.seconds() > 1){
                     if(shooter.shooterState == Shooter.ShooterState.AT_SPEED){
                         intake.spinIntakeForward();

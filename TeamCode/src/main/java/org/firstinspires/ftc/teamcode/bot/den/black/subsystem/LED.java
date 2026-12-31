@@ -18,25 +18,26 @@ public class LED {
         leds = hardwareMap.get(CRServo.class, Constants.Robot.ConfigNames.LEDs);
     }
 
+    //Theoretical max/min is plus/minus 0.495
     public void setLEDValue(double value)  {
         leds.setPower(value);
     }
     public void setResting(){
-        setLEDValue(0.28);
+        setLEDValue(0.285);
     }
     public void setFire(){
-        setLEDValue(-0.51);
+        setLEDValue(-0.515);
     }
     public void scannerGreen(){
-        setLEDValue(-0.34);
+        setLEDValue(-0.345);
     }
     public void raceBackAndForthOrange(){
-        setLEDValue(0);
+        setLEDValue(0.005);
     }
     public void spinOrange(){
-        setLEDValue(0.07);
+        setLEDValue(0.075);
     }
     public void policeLights(){
-        setLEDValue(-0.22);
+        setLEDValue(-0.225);
     }
 }

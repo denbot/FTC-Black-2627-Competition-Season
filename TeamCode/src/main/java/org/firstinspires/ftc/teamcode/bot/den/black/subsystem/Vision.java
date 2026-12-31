@@ -20,28 +20,28 @@ import java.util.List;
 
 public class Vision {
     private enum ShootingTarget {
-        HIVE_UP_RED(-12, -12),
-        HIVE_DOWN_RED(12, -12),
-        HIVE_UP_BLUE(12, 12),
-        HIVE_DOWN_BLUE(-12, 12);
+        RED_LEFT(-12, -12),
+        RED_RIGHT(12, -12),
+        BLUE_LEFT(12, 12),
+        BLUE_RIGHT(-12, 12);
 
-        public double x;
-        public double y;
+        public final double x;
+        public final double y;
         ShootingTarget(double x, double y){
             this.x = x;
             this.y = y;
         }
     }
-    private ShootingTarget currentTarget = ShootingTarget.HIVE_UP_RED;
+    private ShootingTarget currentTarget = ShootingTarget.RED_LEFT;
     private final Telemetry telemetry;
     private AprilTagProcessor myAprilTagProcessor;
     private VisionPortal myVisionPortal;
     private Alliance alliance = Alliance.RED;
     private Pose2D robotPose = new Pose2D(DistanceUnit.INCH,0.0,0.0,AngleUnit.DEGREES, 0.0);
     private final Position cameraPosition = new Position(DistanceUnit.INCH,
-            2.8, 3.0, 11.0, 0);
+            1.0, 4.125, 12.875, 0);
     private final YawPitchRollAngles cameraOrientation = new YawPitchRollAngles(AngleUnit.DEGREES,
-            20, -30, 0, 0);
+            0.0, -60.0, 0.0, 0);
     private boolean targetAvailable = false;
 
     public Vision(Telemetry telemetry){
@@ -77,24 +77,13 @@ public class Vision {
         );
     }
 
-    private void setTarget(int id, Alliance alliance){
-       if (alliance == Alliance.RED){
-           if(id >= 30 && id <= 33){
-               currentTarget = ShootingTarget.HIVE_DOWN_RED;
-               targetAvailable = true;
-           } else if(id >= 34 && id <= 37){
-               currentTarget = ShootingTarget.HIVE_UP_RED;
-               targetAvailable = true;
-           }
-       } else {
-           if(id >= 38 && id <= 41){
-               currentTarget = ShootingTarget.HIVE_DOWN_BLUE;
-               targetAvailable = true;
-           } else if(id >= 42 && id <= 45){
-               currentTarget = ShootingTarget.HIVE_UP_BLUE;
-               targetAvailable = true;
-           }
-       }
+    public void setCurrentTarget(boolean isLeft){
+        if(alliance == Alliance.RED){
+            currentTarget = isLeft ? ShootingTarget.RED_LEFT : ShootingTarget.RED_RIGHT;
+        } else {
+            currentTarget = isLeft ? ShootingTarget.BLUE_LEFT : ShootingTarget.BLUE_RIGHT;
+        }
+        telemetry.addData("Current Target: ", currentTarget);
     }
 
     public void updatePose() {
@@ -106,8 +95,7 @@ public class Vision {
             if (detection instanceof AprilTagSingleDetection) {
                 AprilTagSingleDetection singleDet = (AprilTagSingleDetection) detection;
                 if (singleDet.metadata != null) {
-                    //If we want to shoot towards the april tag in view, set the target
-                    setTarget(singleDet.id, alliance);
+                    targetAvailable = true;
 
                     //Update the pose regardless of what tag we are looking at
                     robotPose = new Pose2D(
